@@ -1,0 +1,1 @@
+const fs=require('node:fs');global.self=globalThis;require('../dist/casefold.js');require('../dist/engine.js');try{const r=SplitLeak.auditBytes(new Uint8Array(fs.readFileSync(process.argv[2])),process.argv[3]||'text',process.argv[4]||'split',process.argv[5]||null);console.log(JSON.stringify(r));}catch(e){console.error(e.message);process.exitCode=2;}

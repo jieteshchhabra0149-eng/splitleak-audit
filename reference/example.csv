@@ -1,0 +1,13 @@
+split,text,label
+train,Hello World,A
+train,HELLO   WORLD,A
+train,Café,B
+train,Private marker zebra,C
+dev,hello world,A
+validation,Café,C
+validation,Unique dev,B
+test,HELLO WORLD,B
+test,Café,B
+test,Unique test,A
+test,   ,A
+test,private marker zebra,

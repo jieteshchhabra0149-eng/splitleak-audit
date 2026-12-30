@@ -1,0 +1,18 @@
+test_adversarial_keys (__main__.Parity.test_adversarial_keys) ... ok
+test_bom_custom_columns (__main__.Parity.test_bom_custom_columns) ... ok
+test_byte_limit (__main__.Parity.test_byte_limit) ... ok
+test_duplicate_options (__main__.Parity.test_duplicate_options) ... ok
+test_empty (__main__.Parity.test_empty) ... ok
+test_frozen_example (__main__.Parity.test_frozen_example) ... ok
+test_invalids (__main__.Parity.test_invalids) ... ok
+test_limits_exact_field (__main__.Parity.test_limits_exact_field) ... ok
+test_no_labels (__main__.Parity.test_no_labels) ... ok
+test_quotes_delimiters_and_multiline (__main__.Parity.test_quotes_delimiters_and_multiline) ... ok
+test_randomized_unicode_csv (__main__.Parity.test_randomized_unicode_csv) ... ok
+test_row_limit (__main__.Parity.test_row_limit) ... ok
+test_unicode (__main__.Parity.test_unicode) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 9.374s
+
+OK

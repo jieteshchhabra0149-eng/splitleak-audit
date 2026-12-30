@@ -1,0 +1,48 @@
+{
+  "labels_checked": true,
+  "normalization": "NFKC + casefold + whitespace collapse",
+  "pairs": {
+    "train__test": {
+      "shared_texts_with_cross_split_label_disagreement": 1,
+      "shared_unique_texts": 3
+    },
+    "train__validation": {
+      "shared_texts_with_cross_split_label_disagreement": 1,
+      "shared_unique_texts": 2
+    },
+    "validation__test": {
+      "shared_texts_with_cross_split_label_disagreement": 2,
+      "shared_unique_texts": 2
+    }
+  },
+  "schema_version": 1,
+  "splits": {
+    "test": {
+      "blank_text_rows": 1,
+      "nonblank_label_rows": 4,
+      "nonempty_text_rows": 4,
+      "repeated_nonempty_rows": 0,
+      "rows": 5,
+      "unique_normalized_texts": 4
+    },
+    "train": {
+      "blank_text_rows": 0,
+      "nonblank_label_rows": 4,
+      "nonempty_text_rows": 4,
+      "repeated_nonempty_rows": 1,
+      "rows": 4,
+      "unique_normalized_texts": 3
+    },
+    "validation": {
+      "blank_text_rows": 0,
+      "nonblank_label_rows": 3,
+      "nonempty_text_rows": 3,
+      "repeated_nonempty_rows": 0,
+      "rows": 3,
+      "unique_normalized_texts": 3
+    }
+  },
+  "total_rows": 12,
+  "unique_shared_texts_with_cross_split_label_disagreement": 2,
+  "unique_texts_shared_across_splits": 3
+}
