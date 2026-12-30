@@ -29,6 +29,21 @@ class Parity(unittest.TestCase):
  def test_row_limit(self):self.check('text,split,label\n'+'a,train,x\n'*100001,valid=False)
  def test_byte_limit(self):self.check(b'a'*(16*1024*1024+1),valid=False)
  def test_duplicate_options(self):self.check('text,split,label\na,train,x\n',text='split',valid=False)
+ def test_label_state_matrix(self):
+  # Exhaust every blank/single/multiple label-set state in all split combinations.
+  states=[[''],['A'],['B'],['A','A'],['A','B'],['B','A'],['','A'],['0'],['__proto__']]
+  stream=io.StringIO(newline='');w=csv.writer(stream);w.writerow(['text','split','label'])
+  import itertools
+  for n,combination in enumerate(itertools.product(states,repeat=3)):
+   for split,labels in zip(audit.SPLITS,combination):
+    for label in labels:w.writerow([f'case {n}',split,label])
+  self.check(stream.getvalue())
+  self.check(stream.getvalue(),label=None)
+ def test_high_cardinality_labels(self):
+  # 100,000-row cap; all distinct labels for one shared text.
+  stream=io.StringIO(newline='');w=csv.writer(stream);w.writerow(['text','split','label'])
+  for i in range(100000):w.writerow(['same text','train' if i<50000 else 'test',f'label-{i}'])
+  self.check(stream.getvalue())
  def test_randomized_unicode_csv(self):
   rng=random.Random(812);texts=['ＳＴＲＡẞＥ','strasse','foo, bar','  foo, bar  ','\t\n','hello\r\nworld','Hello world','café','CAFE\u0301','sensitive-marker','ß','ss','\u001c  ','\u0085foo\u2003bar','foo bar','x"y','Σ','ς','ᾀ','ἀι','👋','a\x01b']
   for seed in range(40):
