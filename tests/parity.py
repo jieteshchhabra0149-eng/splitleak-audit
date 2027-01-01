@@ -26,6 +26,11 @@ class Parity(unittest.TestCase):
  def test_invalids(self):
   for content in ['text,split,text\nhi,train,x\n','text,split,label\nhi,train,too,much\n','text,split,label\nhi,sensitive-marker,x\n','text,other,label\nhi,train,x\n','text,split,label\n"unclosed,train,x\n','text,split,label\nhi\0,train,x\n','text,split,label\n'+('a'*32769)+',train,x\n','',b'text,split,label\n\xff,train,x\n','text,split,label\n\n','text,split,label\n"hello"bad,train,x\n']:
    with self.subTest(case=str(content)[:40]):self.check(content,valid=False)
+ def test_nul_in_header(self):
+  # NUL must be rejected even in an unused column or a selected column.
+  self.check('text,split,label,unused\0header\nhello,train,a,x\nhello,test,b,y\n',valid=False)
+  self.check('text\0,split,label\nhello,train,a\n',valid=False)
+  self.check('text,split,label,unused\0header\n',valid=False)
  def test_row_limit(self):self.check('text,split,label\n'+'a,train,x\n'*100001,valid=False)
  def test_byte_limit(self):self.check(b'a'*(16*1024*1024+1),valid=False)
  def test_duplicate_options(self):self.check('text,split,label\na,train,x\n',text='split',valid=False)
