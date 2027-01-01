@@ -37,7 +37,7 @@ def audit_csv(path, text_column="text", split_column="split", label_column=None)
         with path.open(encoding="utf-8-sig", newline="") as stream:
             reader = csv.reader(stream, strict=True)
             header = next(reader, None)
-            if not header or any(not h.strip() for h in header) or len(set(header)) != len(header):
+            if not header or any(not h.strip() or "\x00" in h for h in header) or len(set(header)) != len(header):
                 raise AuditError("CSV needs unique nonempty header names.")
             if any(name not in header for name in required):
                 raise AuditError("A required column is absent.")
